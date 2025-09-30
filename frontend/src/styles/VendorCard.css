@@ -1,0 +1,102 @@
+/* src/styles/VendorCard.css */
+
+.vendor-card {
+  --main-color: #212121; /* Match our app's primary dark color */
+  --submain-color: #616161; /* A softer grey for subtitles */
+  --bg-color: #fff;
+  --header-bg: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  position: relative;
+  width: 300px;
+  height: auto; /* Allow height to be flexible */
+  padding-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 20px;
+  background: var(--bg-color);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vendor-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.vendor-card__img {
+  height: 120px; /* Reduced height for a sleeker look */
+  width: 100%;
+  background: var(--header-bg);
+  border-radius: 20px 20px 0 0;
+}
+
+.vendor-card__avatar {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--bg-color);
+  border-radius: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 70px; /* (120px / 2) + 10px */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.vendor-card__avatar .icon {
+  width: 60px !important;
+  height: 60px !important;
+  color: var(--main-color);
+}
+
+.vendor-card__title {
+  margin-top: 60px;
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--main-color);
+}
+
+/* --- New section for contact details --- */
+.vendor-card__info {
+  margin-top: 15px;
+  padding: 0 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--submain-color);
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-item .icon {
+    font-size: 1.1rem !important;
+    flex-shrink: 0;
+}
+/* ------------------------------------- */
+
+.vendor-card__btn {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: 2px solid var(--main-color);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--main-color);
+  background: var(--bg-color);
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.vendor-card__btn:hover {
+  background: var(--main-color);
+  color: var(--bg-color);
+}

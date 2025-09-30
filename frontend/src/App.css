@@ -1,0 +1,17 @@
+/* Global Resets and Font Application */
+:root {
+  --light-gray: #f8f9fa;
+  --text-color: #212529;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--light-gray);
+  color: var(--text-color);
+}

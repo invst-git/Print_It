@@ -1,0 +1,119 @@
+/* --- Custom Form Styles --- */
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px; /* Set a max-width for larger screens */
+  padding: 2em;
+  background-color: #171717;
+  border-radius: 25px;
+  transition: .4s ease-in-out;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+#heading {
+  text-align: center;
+  margin: 1em 0 2em 0;
+  color: rgb(255, 255, 255);
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  border-radius: 25px;
+  padding: 0.8em;
+  border: none;
+  outline: none;
+  color: white;
+  background-color: #171717;
+  box-shadow: inset 2px 5px 10px rgb(5, 5, 5);
+}
+
+.input-icon {
+  height: 1.3em;
+  width: 1.3em;
+  fill: white;
+}
+
+.input-field {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  color: #d3d3d3;
+  font-size: 1em;
+}
+
+.input-field::placeholder {
+  color: #777;
+}
+
+.form .btn {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2.5em;
+  gap: 0.5em;
+}
+
+.button1, .button2 {
+  padding: 0.7em;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  transition: .4s ease-in-out;
+  background-color: #252525;
+  color: white;
+  flex-grow: 1; /* Make buttons take equal space */
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.button1:hover, .button2:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Specific styling for file upload button */
+.file-upload-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.7em;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  transition: .4s ease-in-out;
+  background-color: #252525;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+.file-upload-button:hover {
+  background-color: #007bff;
+}
+
+.caption-text {
+  font-size: 0.8em;
+  color: #888;
+  text-align: center;
+  margin-top: 0.5em;
+}
+
