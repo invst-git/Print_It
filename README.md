@@ -146,23 +146,6 @@ Payment endpoints exposed from the Orders controller:
   - Validates signature, sets `order_status = 'awaiting_pickup'`, inserts `OrderCodes` with `expiry_time`, generates invoice, and emails the buyer and vendor.
 
 
-## Critical Observations
-
-- Duplicate payment paths: Payments are implemented both under `/api/payments` and `/api/orders`. They are similar but not identical:
-  - One expects `order_status = 'awaiting_payment'` while the other expects `order_status = 'in_progress'` before payment creation.
-  - Consider consolidating to a single flow to avoid divergence.
-
-- Order status conventions: The code references these values in different places: `pending_acceptance`, `in_progress`, `awaiting_payment`, `awaiting_pickup`, `completed`. Ensure your database and business logic consistently use a single lifecycle.
-
-- Route registration duplication: `index.js` mounts `/api/orders` twice. Harmless, but should be cleaned up.
-
-- Email transport: `emailService` always uses a Nodemailer Ethereal test account created at runtime. It logs a preview URL to the console; no real emails are sent.
-
-- Invoices: The invoice uses a custom font and writes `total_price` as-is. Currency symbol/formatting is not enforced.
-
-- Security: `PUT /api/orders/:id/status` is guarded by `protect` and then checks vendor association in the controller. Allowable status values are not validated; consider whitelisting.
-
-
 ## Environment Variables
 
 Create `print-service-app/.env` with the following keys:
